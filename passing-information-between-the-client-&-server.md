@@ -18,9 +18,9 @@ You may notice that this string defines a dict in python if "eval"d. "user_id" a
 Communication through websockets is two-way, so let's break this down based on which direction we want to go.
 
 ## Client -> server 
-In order to send a websocket from the game client we can use the already read-to-go websocket connection and the message creation function in /js/createMessage.js to handle user_id and game_id for us. Thus the command just becomes: `ws.send( message( 'myCommand', 'myData' ))`. You can even leave off the data parameter and just send a command like [this example](https://github.com/rSimulate/Cosmosium/blob/master/tpl/js/webSocketSetup.js.tpl#L5). Just add this js to a button's onClick listener, use it from your javascript, or even try it from the js console. 
+In order to send a websocket from the game client we can use the already read-to-go websocket connection and the message creation function in /js/createMessage.js to handle `user_id` and `game_id` for us. Thus the command just becomes: `ws.send( message( 'myCommand', 'myData' ))`. You can even leave off the data parameter and just send a command like [this example](https://github.com/rSimulate/Cosmosium/blob/master/tpl/js/webSocketSetup.js.tpl#L5). Just add this js to a button's onClick listener, use it from your javascript, or even try it from the js console. 
 
-Now that we're sending our message, we need to jump into server-side code and define how the server responds to our new "myCommand" message. Websocket parsing in the server is handled by [/py/webSocketParser.py](https://github.com/rSimulate/Cosmosium/blob/master/py/webSocketParser.py), so you can jump over there to see how existing commands work. In order to add "myCommand" just add an additional elif conditional to the parse() function. 
+Now that we're sending our message, we need to jump into server-side code and define how the server responds to our new "myCommand" message. Websocket parsing in the server is handled by [/py/webSocketParser.py](https://github.com/rSimulate/Cosmosium/blob/master/py/webSocketParser.py), so you can jump over there to see how existing commands work. In order to add "myCommand" just add an additional `elif` conditional to the `parse()` function. 
 
 Now you can issue commands from javascript, and perform any python you want server-side!
 
