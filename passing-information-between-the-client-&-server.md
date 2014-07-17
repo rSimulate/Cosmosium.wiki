@@ -4,7 +4,7 @@ Now, because a lot of game information is on the server, there needs to be a lot
 
 It may also be helpful to check out [an intro to websockets](http://blog.teamtreehouse.com/an-introduction-to-websockets) or [the bottle.py tutorial](http://bottlepy.org/docs/dev/tutorial.html).
 
-# Using Websockets to Pass Messages 
+# Using Websocket Messages 
 When you log into asteroid.ventures and a game is started a websocket connection between the client and server is opened, and it stays open until the game ends (this is done by [tpl/js/websocketsetup](https://github.com/rSimulate/Cosmosium/blob/master/tpl/js/webSocketSetup.js.tpl)). This allows for lightning fast passing of information between client and server. The information sent over the socket is just a string of characters, but we have an established message syntax to help things work smoothly. This message syntax is defined in both js (on the client) and in python (on the server), and the two must agree for it to work correctly. 
 
 ## The Websocket Syntax 
@@ -35,7 +35,7 @@ Now I'm going to talk about one special server->client websocket command which i
 
 In addition to replacing all the content, the "addToContent" command allows arbitrary html chunks to be appended to the content section. This is how we are able to get textBoxes to pop up when asteroid track requests are sent from the asteroid search views. Remember, the syntax is like this: `user.websocket.send( createMessage( 'addToContent', '<div><h1>Wot wot wot?</h1></div>' ))`. It might help you a lot to use a content tile template like those in [/tpl/content/tiles/](https://github.com/rSimulate/Cosmosium/tree/master/tpl/content/tiles), so that would be like: `user.websocket.send( createMessage( 'addToContent', template('tpl/content/tiles/textonly', text='testText', title='myTitle', color='purple' )))`. Enjoy! 
 
-# Setting Up & Using a New POST Route 
+# Setting Up & Using a POST Route 
 TODO
 
 # Setting Up & Using a GET Route 
