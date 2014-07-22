@@ -3,6 +3,21 @@
 1. `ws.send(message('playerObject', "{'cmd': 'pObjCreate', 'objectId': 'None', 'type': TYPE_AS_STRING, 'model': MODEL_AS_STRING, 'data': EPHEMERIS_AS_STRING +'}'));`
 2. Ensure that the ephemeris that you send to the server DOES NOT have a `full_name` or `name` assigned to it; the server will do so.
 3. ensure the model in `MODEL_AS_STRING` is also located in `js/objectDB.js` with associated paths and Blender `.dae` files added to the `/models` folder.
+4. Sample ephemeris:
+`earth: {
+    full_name: 'Earth',
+    ma: -2.47311027,
+    epoch: 2451545.0,
+    a:1.00000261,
+    e: 0.01671123,
+    i: 0.00001531,
+    w_bar: 102.93768193,
+    w: 102.93768193,
+    L: 100.46457166,
+    //om:-11.26064,
+    om: 0,
+    P: 365.256
+  }`
 
 ### Removing Objects ###
 1. `ws.send(message('playerObject',"{'data': {'cmd': 'destroy', 'uuid': '" + OBJECT_ID + "'}}"));`
