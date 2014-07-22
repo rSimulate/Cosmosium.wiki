@@ -4,7 +4,7 @@
 2. Ensure that the ephemeris that you send to the server DOES NOT have a `full_name` or `name` assigned to it; the server will do so.
 3. ensure the model in `MODEL_AS_STRING` is also located in `js/objectDB.js` with associated paths and Blender `.dae` files added to the `/models` folder.
 4. Sample ephemeris:
-`earth: {
+`earth = {
     full_name: 'Earth',
     ma: -2.47311027,
     epoch: 2451545.0,
