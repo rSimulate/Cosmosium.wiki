@@ -1,8 +1,9 @@
 [ESA PyKEP Website](http://esa.github.io/pykep/index.html)
 
 # Install Procedure #
+
 1. git clone https://github.com/esa/pykep.git
-2. cd pykep/PyKEP
+2. cd pykep
 3. if Ubuntu:
   * sudo apt-get install cmake
   * sudo apt-get install libboost-all-dev
@@ -22,6 +23,7 @@
 11. Press [g] to generate a make file
 
 ### ensure you are still in the build directory ###
+
 12. sudo make
   * Grab a coffee. This will take a few minutes to compile.
 13. sudo make install
