@@ -2,7 +2,7 @@
 
 # Install Procedure #
 
-1. git clone https://github.com/esa/pykep.git
+1. git clone https://github.com/esa/pykep.git (or use the one already d/l in `/py/lib/PyKEP/`)
 2. cd pykep
 3. if Ubuntu:
   * sudo apt-get install cmake
